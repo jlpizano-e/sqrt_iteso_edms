@@ -52,14 +52,14 @@ endmodule
 )
 (
 	// Input Ports
-	input clk,
-	input reset,
-	input start_i,
-	input [13:0] radicand_i,
+	input wire clk,
+	input wire reset,
+	input wire start_i,
+	input wire [13:0] radicand_i,
 
 	// Output Ports
-	output ready_o,
-	output [WORD_LENGTH/2-1:0] square_root_o
+	output wire ready_o,
+	output wire [WORD_LENGTH/2-1:0] square_root_o
 );
 
 
