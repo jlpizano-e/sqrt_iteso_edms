@@ -655,7 +655,7 @@ always @(current_state) begin
 				load_remainder_o=1'b0;
 				ready_o=1'b1;
 				enable_counter_o=1'b0;
-				srqt_regiter_o=1'b0;
+				sqrt_register_o=1'b0;
   end
 
   LOADING_RADICAND_STATE: begin
@@ -666,7 +666,7 @@ always @(current_state) begin
 				load_remainder_o=1'b0;
 				ready_o=1'b0;
 				enable_counter_o=1'b0;
-				srqt_regiter_o=1'b0;
+				sqrt_register_o=1'b0;
   end
 
   SYNC_RST_STATE: begin
@@ -677,7 +677,7 @@ always @(current_state) begin
 				load_remainder_o=1'b1;
 				ready_o=1'b0;
 				enable_counter_o=1'b0;
-				srqt_regiter_o=1'b0;
+				sqrt_register_o=1'b0;
   end
 
   ENABLING_COUNTER_STATE: begin
@@ -688,7 +688,7 @@ always @(current_state) begin
 				load_remainder_o=1'b1;
 				ready_o=1'b0;
 				enable_counter_o=1'b1;
-				srqt_regiter_o=1'b0;
+				sqrt_register_o=1'b0;
   end
 
   LOAD_SQRT_STATE: begin
@@ -699,7 +699,7 @@ always @(current_state) begin
 				load_remainder_o=1'b0;
 				ready_o=1'b0;
 				enable_counter_o=1'b0;
-				srqt_regiter_o=1'b1;
+				sqrt_register_o=1'b1;
   end
 
   default: begin
