@@ -17,8 +17,11 @@ module tt_um_sqrt_iteso_edms (
 );
 
   // All output pins must be assigned. If not used, assign to 0.
-  assign uio_oe  = 8'h80;
-  assign uio_out = 7'h0;
+wire ready_wire;
+
+assign uio_oe = 8'b10000000;
+assign uio_out[6:0] = 7'b0000000;
+assign uio_out[7]   = ready_wire;
  
 
 SQRT
@@ -34,7 +37,7 @@ SQRT_ITESO
 	.radicand_i({uio_in[5:0], ui_in}),
 
 	// Output Ports
-	.ready_o(uio_out[7]),
+	.ready_o(ready_wire),
 	.square_root_o(uo_out)
 );
 
@@ -67,7 +70,7 @@ wire [WORD_LENGTH+1:0] remainder;
 wire [WORD_LENGTH-1:0] partial_sqrt;
 wire [WORD_LENGTH+1:0] result_from_adder;
 
-wire load_iterations_wire;
+
 wire load_radicand_wire;
 wire shift_radicand_wire;
 wire sync_reset_wire;
@@ -329,7 +332,7 @@ endmodule
 
 wire max_value_of_counter_wire;
 wire enable_counter_wire;
-wire load_iterations_wire;
+
 
 
 
