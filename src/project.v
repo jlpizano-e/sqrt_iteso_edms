@@ -56,14 +56,14 @@ endmodule
 )
 (
 	// Input Ports
-	input wire clk,
-	input wire reset,
-	input wire start_i,
-	input wire [13:0] radicand_i,
+	input clk,
+	input reset,
+	input start_i,
+	input [13:0] radicand_i,
 
 	// Output Ports
-	output wire ready_o,
-	output wire [WORD_LENGTH/2-1:0] square_root_o
+	output ready_o,
+	output [WORD_LENGTH/2-1:0] square_root_o
 );
 
 
@@ -71,7 +71,7 @@ wire [WORD_LENGTH+1:0] remainder;
 wire [WORD_LENGTH-1:0] partial_sqrt;
 wire [WORD_LENGTH+1:0] result_from_adder;
 
-
+wire load_iterations_wire;
 wire load_radicand_wire;
 wire shift_radicand_wire;
 wire sync_reset_wire;
@@ -101,6 +101,7 @@ SQRT_TRIGGER_START
 
 /*****************************************************************************************/
 SQRT_Control
+
 CONTROL
 (
 	// Input Ports
@@ -326,7 +327,7 @@ endmodule
 
 wire max_value_of_counter_wire;
 wire enable_counter_wire;
-
+wire load_iterations_wire;
 
 
 
@@ -591,9 +592,6 @@ module SQRT_State_Machine(
   reg [3:0]current_state;
   reg [3:0]next_state;
 
-
-
-
 // State register
 always @(posedge clk or negedge reset) begin
   if (!reset)
@@ -603,7 +601,7 @@ always @(posedge clk or negedge reset) begin
 end
 
 // Next state
-always @(current_state) begin
+always @(*) begin
   next_state = current_state;
   case(current_state)
 
@@ -640,63 +638,63 @@ always @(current_state) begin
 end
 
 // Moore FSM
-always @(current_state) begin
-
+always @(*) begin
 
   case (current_state)
   INITIAL_STATE: begin
-        load_radicand_o=1'b0;
-				shift_radicand_o=1'b0;
-				sync_reset_o=1'b0;
-				shift_partial_sqrt_o=1'b0;
-				load_remainder_o=1'b0;
-				ready_o=1'b1;
-				enable_counter_o=1'b0;
-				sqrt_register_o=1'b0;
+    ready_o               = 1'b1;
+    load_radicand_o       = 1'b0;
+    shift_radicand_o      = 1'b0;
+    sync_reset_o          = 1'b0;
+    shift_partial_sqrt_o  = 1'b0;
+    load_remainder_o      = 1'b0;
+    sqrt_register_o       = 1'b0;
+    enable_counter_o      = 1'b0;	 
   end
 
   LOADING_RADICAND_STATE: begin
-        load_radicand_o=1'b1;
-				shift_radicand_o=1'b0;
-				sync_reset_o=1'b0;
-				shift_partial_sqrt_o=1'b0;
-				load_remainder_o=1'b0;
-				ready_o=1'b0;
-				enable_counter_o=1'b0;
-				sqrt_register_o=1'b0;
+    load_radicand_o       = 1'b1;
+    shift_radicand_o      = 1'b0;
+    sync_reset_o          = 1'b0;
+    shift_partial_sqrt_o  = 1'b0;
+    load_remainder_o      = 1'b0;
+    sqrt_register_o       = 1'b0;
+    ready_o               = 1'b0;
+    enable_counter_o      = 1'b0;	 
   end
 
   SYNC_RST_STATE: begin
-        load_radicand_o=1'b0;
-				shift_radicand_o=1'b0;
-				sync_reset_o=1'b1;
-				shift_partial_sqrt_o=1'b1;
-				load_remainder_o=1'b1;
-				ready_o=1'b0;
-				enable_counter_o=1'b0;
-				sqrt_register_o=1'b0;
+    sync_reset_o          = 1'b1;
+    shift_partial_sqrt_o  = 1'b1;
+    load_remainder_o      = 1'b1;
+    load_radicand_o       = 1'b0;
+    shift_radicand_o      = 1'b0;
+    sqrt_register_o       = 1'b0;
+    ready_o               = 1'b0;
+    enable_counter_o      = 1'b0;	 
   end
 
   ENABLING_COUNTER_STATE: begin
- 	      load_radicand_o=1'b0;
-				shift_radicand_o=1'b1;
-				sync_reset_o=1'b0;
-				shift_partial_sqrt_o=1'b1;
-				load_remainder_o=1'b1;
-				ready_o=1'b0;
-				enable_counter_o=1'b1;
-				sqrt_register_o=1'b0;
+    shift_radicand_o      = 1'b1;
+    shift_partial_sqrt_o  = 1'b1;
+    load_remainder_o      = 1'b1;
+    enable_counter_o      = 1'b1;
+    load_radicand_o       = 1'b0;
+    sync_reset_o          = 1'b0;
+    sqrt_register_o       = 1'b0;
+    ready_o               = 1'b0;
+	 
   end
 
   LOAD_SQRT_STATE: begin
- 			  load_radicand_o=1'b0;
-				shift_radicand_o=1'b0;
-				sync_reset_o=1'b0;
-				shift_partial_sqrt_o=1'b0;
-				load_remainder_o=1'b0;
-				ready_o=1'b0;
-				enable_counter_o=1'b0;
-				sqrt_register_o=1'b1;
+     sqrt_register_o       = 1'b1;
+    load_radicand_o       = 1'b0;
+    shift_radicand_o      = 1'b0;
+    sync_reset_o          = 1'b0;
+    shift_partial_sqrt_o  = 1'b0;
+    load_remainder_o      = 1'b0;
+    ready_o               = 1'b0;
+    enable_counter_o      = 1'b0;	  
   end
 
   default: begin
