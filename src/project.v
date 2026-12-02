@@ -43,8 +43,8 @@ SQRT_ITESO
 
 
   // List all unused inputs to prevent warnings
-  wire _unused = &{ena, 1'b0};
-  wire _unused = &{uio_in[7], 1'b0};
+  wire _unused = &{ena,, uio_in[7] 1'b0};
+  
 
 endmodule
 
