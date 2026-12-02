@@ -17,8 +17,9 @@ module tt_um_sqrt_iteso_edms (
 );
 
   // All output pins must be assigned. If not used, assign to 0.
-  assign uio_out = 7'h0;
   assign uio_oe  = 8'h80;
+  assign uio_out = 7'h0;
+ 
 
 SQRT
 #(
@@ -602,7 +603,7 @@ always @(posedge clk or negedge reset) begin
 end
 
 // Next state
-always @(*) begin
+always @(current_state) begin
   next_state = current_state;
   case(current_state)
 
@@ -639,40 +640,63 @@ always @(*) begin
 end
 
 // Moore FSM
-always @(*) begin
-  load_radicand_o       = 1'b0;
-  shift_radicand_o      = 1'b0;
-  sync_reset_o          = 1'b0;
-  shift_partial_sqrt_o  = 1'b0;
-  load_remainder_o      = 1'b0;
-  sqrt_register_o       = 1'b0;
-  ready_o               = 1'b0;
-  enable_counter_o      = 1'b0;
+always @(current_state) begin
+
 
   case (current_state)
   INITIAL_STATE: begin
-    ready_o               = 1'b1;
+        load_radicand_reg=1'b0;
+				shift_radicand_reg=1'b0;
+				sync_reset_reg=1'b0;
+				shift_partial_sqrt_reg=1'b0;
+				load_remainder_reg=1'b0;
+				ready_reg=1'b1;
+				enable_counter_reg=1'b0;
+				srqt_regiter_reg=1'b0;
   end
 
   LOADING_RADICAND_STATE: begin
-    load_radicand_o       = 1'b1;
+        load_radicand_reg=1'b1;
+				shift_radicand_reg=1'b0;
+				sync_reset_reg=1'b0;
+				shift_partial_sqrt_reg=1'b0;
+				load_remainder_reg=1'b0;
+				ready_reg=1'b0;
+				enable_counter_reg=1'b0;
+				srqt_regiter_reg=1'b0;
   end
 
   SYNC_RST_STATE: begin
-    sync_reset_o          = 1'b1;
-    shift_partial_sqrt_o  = 1'b1;
-    load_remainder_o      = 1'b1;
+        load_radicand_reg=1'b0;
+				shift_radicand_reg=1'b0;
+				sync_reset_reg=1'b1;
+				shift_partial_sqrt_reg=1'b1;
+				load_remainder_reg=1'b1;
+				ready_reg=1'b0;
+				enable_counter_reg=1'b0;
+				srqt_regiter_reg=1'b0;
   end
 
   ENABLING_COUNTER_STATE: begin
-    shift_radicand_o      = 1'b1;
-    shift_partial_sqrt_o  = 1'b1;
-    load_remainder_o      = 1'b1;
-    enable_counter_o      = 1'b1;
+ 	      load_radicand_reg=1'b0;
+				shift_radicand_reg=1'b1;
+				sync_reset_reg=1'b0;
+				shift_partial_sqrt_reg=1'b1;
+				load_remainder_reg=1'b1;
+				ready_reg=1'b0;
+				enable_counter_reg=1'b1;
+				srqt_regiter_reg=1'b0;
   end
 
   LOAD_SQRT_STATE: begin
-     sqrt_register_o       = 1'b1;
+ 			  load_radicand_reg=1'b0;
+				shift_radicand_reg=1'b0;
+				sync_reset_reg=1'b0;
+				shift_partial_sqrt_reg=1'b0;
+				load_remainder_reg=1'b0;
+				ready_reg=1'b0;
+				enable_counter_reg=1'b0;
+				srqt_regiter_reg=1'b1;
   end
 
   default: begin
