@@ -44,6 +44,7 @@ SQRT_ITESO
 
   // List all unused inputs to prevent warnings
   wire _unused = &{ena, 1'b0};
+  wire _unused = &{uio_in[7], 1'b0};
 
 endmodule
 
@@ -100,10 +101,7 @@ SQRT_TRIGGER_START
 
 /*****************************************************************************************/
 SQRT_Control
-#(
-	.WORD_LENGTH(WORD_LENGTH)
-)
-Control
+CONTROL
 (
 	// Input Ports
 	.clk(clk),
@@ -309,10 +307,6 @@ endmodule
 
 
  module SQRT_Control
-#(
-	parameter WORD_LENGTH =8
-)
-
 (
 	// Input Ports
 	input wire clk,
