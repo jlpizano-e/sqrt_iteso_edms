@@ -594,6 +594,9 @@ module SQRT_State_Machine(
   reg [3:0]current_state;
   reg [3:0]next_state;
 
+
+
+
 // State register
 always @(posedge clk or negedge reset) begin
   if (!reset)
@@ -645,58 +648,58 @@ always @(current_state) begin
 
   case (current_state)
   INITIAL_STATE: begin
-        load_radicand_reg=1'b0;
-				shift_radicand_reg=1'b0;
+        load_radicand_o=1'b0;
+				shift_radicand_o=1'b0;
 				sync_reset_reg=1'b0;
-				shift_partial_sqrt_reg=1'b0;
-				load_remainder_reg=1'b0;
-				ready_reg=1'b1;
-				enable_counter_reg=1'b0;
-				srqt_regiter_reg=1'b0;
+				shift_partial_sqrt_o=1'b0;
+				load_remainder_o=1'b0;
+				ready_o=1'b1;
+				enable_counter_o=1'b0;
+				srqt_regiter_o=1'b0;
   end
 
   LOADING_RADICAND_STATE: begin
-        load_radicand_reg=1'b1;
-				shift_radicand_reg=1'b0;
+        load_radicand_o=1'b1;
+				shift_radicand_o=1'b0;
 				sync_reset_reg=1'b0;
-				shift_partial_sqrt_reg=1'b0;
-				load_remainder_reg=1'b0;
-				ready_reg=1'b0;
-				enable_counter_reg=1'b0;
-				srqt_regiter_reg=1'b0;
+				shift_partial_sqrt_o=1'b0;
+				load_remainder_o=1'b0;
+				ready_o=1'b0;
+				enable_counter_o=1'b0;
+				srqt_regiter_o=1'b0;
   end
 
   SYNC_RST_STATE: begin
-        load_radicand_reg=1'b0;
-				shift_radicand_reg=1'b0;
-				sync_reset_reg=1'b1;
-				shift_partial_sqrt_reg=1'b1;
-				load_remainder_reg=1'b1;
-				ready_reg=1'b0;
-				enable_counter_reg=1'b0;
-				srqt_regiter_reg=1'b0;
+        load_radicand_o=1'b0;
+				shift_radicand_o=1'b0;
+				sync_reset_o=1'b1;
+				shift_partial_sqrt_o=1'b1;
+				load_remainder_o=1'b1;
+				ready_o=1'b0;
+				enable_counter_o=1'b0;
+				srqt_regiter_o=1'b0;
   end
 
   ENABLING_COUNTER_STATE: begin
- 	      load_radicand_reg=1'b0;
-				shift_radicand_reg=1'b1;
-				sync_reset_reg=1'b0;
-				shift_partial_sqrt_reg=1'b1;
-				load_remainder_reg=1'b1;
-				ready_reg=1'b0;
-				enable_counter_reg=1'b1;
-				srqt_regiter_reg=1'b0;
+ 	      load_radicand_o=1'b0;
+				shift_radicand_o=1'b1;
+				sync_reset_o=1'b0;
+				shift_partial_sqrt_o=1'b1;
+				load_remainder_o=1'b1;
+				ready_o=1'b0;
+				enable_counter_o=1'b1;
+				srqt_regiter_o=1'b0;
   end
 
   LOAD_SQRT_STATE: begin
- 			  load_radicand_reg=1'b0;
-				shift_radicand_reg=1'b0;
-				sync_reset_reg=1'b0;
-				shift_partial_sqrt_reg=1'b0;
-				load_remainder_reg=1'b0;
-				ready_reg=1'b0;
-				enable_counter_reg=1'b0;
-				srqt_regiter_reg=1'b1;
+ 			  load_radicand_o=1'b0;
+				shift_radicand_o=1'b0;
+				sync_reset_o=1'b0;
+				shift_partial_sqrt_o=1'b0;
+				load_remainder_o=1'b0;
+				ready_o=1'b0;
+				enable_counter_o=1'b0;
+				srqt_regiter_o=1'b1;
   end
 
   default: begin
