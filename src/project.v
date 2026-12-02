@@ -650,7 +650,7 @@ always @(current_state) begin
   INITIAL_STATE: begin
         load_radicand_o=1'b0;
 				shift_radicand_o=1'b0;
-				sync_reset_reg=1'b0;
+				sync_reset_o=1'b0;
 				shift_partial_sqrt_o=1'b0;
 				load_remainder_o=1'b0;
 				ready_o=1'b1;
@@ -661,7 +661,7 @@ always @(current_state) begin
   LOADING_RADICAND_STATE: begin
         load_radicand_o=1'b1;
 				shift_radicand_o=1'b0;
-				sync_reset_reg=1'b0;
+				sync_reset_o=1'b0;
 				shift_partial_sqrt_o=1'b0;
 				load_remainder_o=1'b0;
 				ready_o=1'b0;
