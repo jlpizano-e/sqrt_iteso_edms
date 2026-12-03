@@ -52,7 +52,7 @@ endmodule
 
  module SQRT
 #(
-	parameter WORD_LENGTH = 16
+	parameter WORD_LENGTH = 14
 )
 (
 	// Input Ports
@@ -63,7 +63,7 @@ endmodule
 
 	// Output Ports
 	output ready_o,
-	output [WORD_LENGTH/2-1:0] square_root_o
+	output [7:0] square_root_o
 );
 
 
@@ -201,7 +201,7 @@ Register_For_The_remainder
 
 register
 #(
-    .WORD_LENGTH(WORD_LENGTH/2)
+    .WORD_LENGTH(8)
 )
 SQRT_REGISTER
 (
