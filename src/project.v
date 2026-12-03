@@ -26,7 +26,7 @@ assign uio_out[7]   = ready_wire;
 
 SQRT
 #(
-	.WORD_LENGTH( 16)
+	.WORD_LENGTH(14)
 )
 SQRT_ITESO
 (
@@ -47,7 +47,6 @@ SQRT_ITESO
   
 
 endmodule
-
 
 
  module SQRT
@@ -390,7 +389,7 @@ reg[2:0] count;
 			count <= 3'h0;
 		else begin
 		if(enable_i==1)begin
-			if(count == 3'h7)
+			if(count == 3'h6)
 				count <= 0;
 			else
 				count <= count + 1'b1;
@@ -402,7 +401,7 @@ reg[2:0] count;
 
 always@(count)
 begin
-	    if (count== 3'h7)
+	    if (count== 3'h6)
 			max = 1'b1;
 		else 
 			max = 1'b0;
@@ -479,15 +478,15 @@ module SQRT_Shift_Register_PI_SO
 );
 
 // Internal Signals
-wire [(WORD_LENGTH/2)-1:0] inputs_for_sr_1;
-wire [(WORD_LENGTH/2)-1:0] inputs_for_sr_2;
+wire [6:0] inputs_for_sr_1;
+wire [6:0] inputs_for_sr_2;
 
 // Continuous Assignments (WORD_LENGTH = 16)
-assign inputs_for_sr_1 = {parallel_input_i[15], parallel_input_i[13],
+assign inputs_for_sr_1 = {parallel_input_i[13],
                           parallel_input_i[11], parallel_input_i[9],
                           parallel_input_i[7],  parallel_input_i[5],
                           parallel_input_i[3],  parallel_input_i[1]};
-assign inputs_for_sr_2 = {parallel_input_i[14], parallel_input_i[12],
+assign inputs_for_sr_2 = {parallel_input_i[12],
                           parallel_input_i[10], parallel_input_i[8],
                           parallel_input_i[6],  parallel_input_i[4],
                           parallel_input_i[2],  parallel_input_i[0]};
@@ -497,7 +496,7 @@ Shifth_Register_left
 
 #(
 	// Parameter Declarations
-	.WORD_LENGTH(WORD_LENGTH/2)
+	.WORD_LENGTH(7)
 )
 Shift_Register_1
 (
@@ -516,7 +515,7 @@ Shifth_Register_left
 
 #(
 	// Parameter Declarations
-	.WORD_LENGTH(WORD_LENGTH/2)
+	.WORD_LENGTH(7)
 )
 Shift_Register_2
 (
