@@ -71,7 +71,6 @@ wire [WORD_LENGTH+1:0] remainder;
 wire [WORD_LENGTH-1:0] partial_sqrt;
 wire [WORD_LENGTH+1:0] result_from_adder;
 
-wire load_iterations_wire;
 wire load_radicand_wire;
 wire shift_radicand_wire;
 wire sync_reset_wire;
@@ -327,7 +326,6 @@ endmodule
 
 wire max_value_of_counter_wire;
 wire enable_counter_wire;
-wire load_iterations_wire;
 
 
 
