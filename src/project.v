@@ -26,7 +26,7 @@ assign uio_out[7]   = ready_wire;
 
 SQRT
 #(
-	.WORD_LENGTH( 16)
+	.WORD_LENGTH(14)
 )
 SQRT_ITESO
 (
