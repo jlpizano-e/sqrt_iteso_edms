@@ -237,7 +237,7 @@ wire [WORD_LENGTH-1:0]b_aux;
 assign b_aux = b_i ^ {WORD_LENGTH{addsub_ctrl_i}};
 
 // Sumador
-assign c_o = a_i + b_aux + addsub_ctrl_i;
+assign c_o = a_i + b_aux +  {{(WORD_LENGTH-1){1'b0}}, addsub_ctrl_i};
 
 endmodule
 
